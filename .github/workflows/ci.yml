@@ -1,0 +1,99 @@
+name: CampusConnect CI Pipeline (App & Web)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  flutter-app:
+    name: Flutter Mobile App CI
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Set up Flutter SDK
+      uses: subosito/flutter-action@v2
+      with:
+        channel: 'stable'
+
+    - name: Install Flutter Dependencies
+      run: flutter pub get
+
+    - name: Run Unit & Widget Tests
+      run: flutter test
+
+    - name: Upload Appium Mobile Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: appium-test-report
+        path: appium-tests/reports/GreenAI_Appium_E2E_Test_Report.xlsx
+        if-no-files-found: ignore
+
+  web-platform:
+    name: React Web E2E CI
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install Frontend Dependencies
+      run: |
+        cd Web_Application
+        npm install
+
+    - name: Set up Chrome & ChromeDriver
+      uses: browser-actions/setup-chrome@v1
+      with:
+        chrome-version: stable
+
+    - name: Install E2E Test Dependencies
+      run: |
+        cd web_platform/frontend/selenium-tests
+        npm install
+
+    - name: Run Headless Selenium Tests
+      run: |
+        cd selenium-tests
+        export CHROME_PATH=$(which google-chrome)
+        npm.cmd --prefix .\Green_AI\selenium-tests test
+
+    - name: Upload Selenium Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: selenium-test-report
+        path: Green_AI/selenium-tests/reports/GreenAI_E2E_Test_Report.xlsx
+        if-no-files-found: ignore
+    
+    - name: Upload Load Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: load-test-report
+        path: load test/phishguard_load_test_report.xlsx
+        if-no-files-found: ignore
+
+    - name: Upload Vulnerability Test Excel Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: security-test-report
+        path: Vulnerability Test Results/endpoint-inventory.xlsx
+        if-no-files-found: ignore

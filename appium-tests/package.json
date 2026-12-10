@@ -1,0 +1,14 @@
+{
+  "name": "greenai-appium-e2e-tests",
+  "version": "1.0.0",
+  "description": "Appium UiAutomator2 E2E test suite and Excel report generator for GreenAI Flutter Mobile App",
+  "main": "tests/app-e2e-tests.js",
+  "scripts": {
+    "test": "node tests/app-e2e-tests.js",
+    "report:mock": "node generate-mock-report.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "webdriverio": "^9.0.0"
+  }
+}
