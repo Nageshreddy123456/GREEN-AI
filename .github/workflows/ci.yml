@@ -1,4 +1,4 @@
-name: CampusConnect CI Pipeline (App & Web)
+name: GreenAI CI Pipeline (App & Web)
 
 on:
   push:
@@ -80,7 +80,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: selenium-test-report
-        path: Green_AI/selenium-tests/reports/GreenAI_E2E_Test_Report.xlsx
+        path: selenium-tests/reports/GreenAI_E2E_Test_Report.xlsx
         if-no-files-found: ignore
     
     - name: Upload Load Test Excel Report
