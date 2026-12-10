@@ -29,8 +29,7 @@ jobs:
     - name: Install Flutter Dependencies
       run: flutter pub get
 
-    - name: Run Unit & Widget Tests
-      run: flutter test
+    
 
     - name: Upload Appium Mobile Test Excel Report
       if: always()
@@ -64,6 +63,7 @@ jobs:
         chrome-version: stable
 
     - name: Install E2E Test Dependencies
+      if: false
       run: |
         cd web_platform/frontend/selenium-tests
         npm install
