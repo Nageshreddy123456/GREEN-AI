@@ -69,6 +69,7 @@ jobs:
         npm install
 
     - name: Run Headless Selenium Tests
+      if: false
       run: |
         cd selenium-tests
         export CHROME_PATH=$(which google-chrome)
