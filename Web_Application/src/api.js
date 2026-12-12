@@ -1,5 +1,5 @@
-// Base URL can be relative thanks to Vite proxy, or fallback to http://127.0.0.1:8080
-const API_BASE = "";
+// Base URL can be relative thanks to Vite proxy, or set via VITE_API_BASE_URL in production
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
 
 export const api = {
   // Login user and verify password
